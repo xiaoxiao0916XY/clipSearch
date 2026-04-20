@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { Bell, Search, History, Settings, ChevronLeft } from 'lucide-react';
+import { Bell, Search, History, Settings, ChevronLeft, Menu } from 'lucide-react';
 
 interface HeaderProps {
   title?: string;
@@ -12,9 +12,10 @@ interface HeaderProps {
   onBack?: () => void;
   currentPage?: string;
   quota?: string;
+  onMenuToggle?: () => void;
 }
 
-export function Header({ title = '素材检索', showBack, onBack, currentPage = 'collection', quota }: HeaderProps) {
+export function Header({ title = '素材检索', showBack, onBack, currentPage = 'collection', quota, onMenuToggle }: HeaderProps) {
   return (
     <header className="fixed top-0 z-50 h-16 w-full flex justify-between items-center px-6 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/10">
       <div className="flex items-center gap-8">
@@ -60,6 +61,12 @@ export function Header({ title = '素材检索', showBack, onBack, currentPage =
           </button>
           <button className="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
             <Settings size={18} />
+          </button>
+          <button 
+            onClick={onMenuToggle}
+            className="p-2 text-on-surface-variant hover:text-on-surface transition-colors rounded-full hover:bg-surface-container ml-1"
+          >
+            <Menu size={20} />
           </button>
         </div>
         <div className="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/30 ml-2">

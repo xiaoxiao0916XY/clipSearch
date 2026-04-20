@@ -19,6 +19,7 @@ export default function App() {
   const [view, setView] = React.useState<ViewState>('auth');
   const [activeTab, setActiveTab] = React.useState('creators');
   const [selectedCreator, setSelectedCreator] = React.useState<Creator | null>(null);
+  const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
 
   const handleLogin = () => setView('collection');
   
@@ -47,22 +48,14 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface-container-lowest">
-      <Sidebar 
-        activeTab={activeTab} 
-        onTabChange={(tab) => {
-          setActiveTab(tab);
-          if (tab === 'creators') setView('collection');
-          // Other tabs would be implemented here
-        }} 
-      />
-
-      <div className="flex-1 ml-64 flex flex-col h-full overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-surface-container-lowest relative">
+      <div className={`flex-1 flex flex-col h-full overflow-hidden transition-all duration-500 ${isSidebarOpen ? 'mr-64' : 'mr-0'}`}>
         <Header 
           title={selectedCreator ? (view === 'gallery' ? `搜索结果 · ${selectedCreator.name}` : `解析详情 · ${selectedCreator.name}`) : '素材检索'}
           showBack={view === 'gallery' || view === 'detail'}
           onBack={handleBack}
           quota="3 / 5 已收藏"
+          onMenuToggle={() => setIsSidebarOpen(!isSidebarOpen)}
         />
 
         <main className="flex-1 overflow-y-auto custom-scrollbar pt-16">
@@ -98,6 +91,17 @@ export default function App() {
           </AnimatePresence>
         </main>
       </div>
+
+      <Sidebar 
+        activeTab={activeTab} 
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        onTabChange={(tab) => {
+          setActiveTab(tab);
+          if (tab === 'creators') setView('collection');
+          // Other tabs would be implemented here
+        }} 
+      />
     </div>
   );
 }
